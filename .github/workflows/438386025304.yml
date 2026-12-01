@@ -1,0 +1,19 @@
+name: 438386025304 triclinic-uniqueness
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ '438386025304-triclinic-uniqueness/**', '.github/workflows/438386025304.yml' ]
+  pull_request:
+    paths: [ '438386025304-triclinic-uniqueness/**' ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 438386025304-triclinic-uniqueness
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all 4 exact symbolic & dual-prime full-rank certificates (Conjecture E)
+        run: python3 src/verify_conjecture_e.py
