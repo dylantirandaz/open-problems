@@ -1,0 +1,6 @@
+name = "singer_graceful_refutation"
+version = "0.1.0"
+defaultTargets = ["SingerGraceful"]
+
+[[lean_lib]]
+name = "SingerGraceful"
