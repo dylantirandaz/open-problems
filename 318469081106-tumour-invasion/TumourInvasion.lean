@@ -10,7 +10,7 @@
        q_bar(n) = (c/2) n (1 - n/3), simultaneously refuting the companion hypothesis that
        κ > κ*(m̄) implies pushed fronts c*_κ(m̄) > 2√(1 - m̄).
 
-  Stock Lean 4.36.0 only (import Std), zero Mathlib, zero sorry, zero native_decide.
+  Stock Lean 4.36.0 only (import Std), zero Mathlib, no incomplete proofs or compiler-trusted reductions.
 -/
 import Std
 
@@ -289,7 +289,7 @@ theorem threshold_strictly_exceeds_colson (m0 κ : Rat)
 
 end TumourInvasion
 
--- Explicit axiom verification (must use only standard axioms, zero sorryAx / Lean.ofReduceBool)
+-- Explicit dependency verification (standard Lean foundations only)
 #print axioms TumourInvasion.coop_F1_strict_pos
 #print axioms TumourInvasion.coop_F2_strict_pos
 #print axioms TumourInvasion.unstable_slope_strictly_decreasing
