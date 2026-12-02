@@ -1,0 +1,41 @@
+name: 318469081106 tumour-invasion
+
+on:
+  push:
+    paths:
+      - '318469081106-tumour-invasion/**'
+      - '.github/workflows/318469081106.yml'
+  pull_request:
+    paths:
+      - '318469081106-tumour-invasion/**'
+      - '.github/workflows/318469081106.yml'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 318469081106-tumour-invasion
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4 proof and verify with leanchecker
+        run: |
+          lake build
+          lake env leanchecker TumourInvasion
+
+      - name: Audit zero sorry, zero native_decide, standard axioms only
+        run: |
+          ! grep -En '\b(sorry|admit|axiom|native_decide)\b' TumourInvasion.lean
+          OUT=$(lake env lean TumourInvasion.lean 2>&1)
+          echo "$OUT"
+          ! echo "$OUT" | grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler'
+
+      - name: Run zero-dependency Python verification suite (ODE shooting + PDE + barriers)
+        run: python3 scripts/verify_tumour_invasion.py
