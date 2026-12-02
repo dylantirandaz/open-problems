@@ -1,0 +1,6 @@
+name = "TumourInvasion"
+version = "0.1.0"
+defaultTargets = ["TumourInvasion"]
+
+[[lean_lib]]
+name = "TumourInvasion"
