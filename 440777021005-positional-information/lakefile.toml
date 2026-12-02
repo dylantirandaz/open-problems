@@ -1,0 +1,6 @@
+name = "positional_info_limits"
+version = "0.1.0"
+defaultTargets = ["PositionalInfo"]
+
+[[lean_lib]]
+name = "PositionalInfo"
